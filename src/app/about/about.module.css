@@ -10,7 +10,7 @@
     radial-gradient(circle at 14% 18%, rgba(44, 78, 150, 0.22), transparent 28%),
     radial-gradient(circle at 82% 18%, rgba(214, 169, 44, 0.24), transparent 30%),
     linear-gradient(135deg, rgba(16, 30, 61, 0.95), rgba(16, 30, 61, 0.92));
-  border: 1px solid color-mix(in srgb, var(--navy-200) 70%, #ffffff 30%);
+  border: 1px solid rgba(255, 255, 255, 0.10);
   border-radius: 1.7rem;
   box-shadow: var(--shadow-large);
   overflow: hidden;
@@ -80,16 +80,12 @@
 }
 
 .hero h1 {
-  background: linear-gradient(135deg, var(--silver-100) 0%, var(--silver-200) 54%, var(--gold-300) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  font-family: var(--font-heading), "Segoe UI", sans-serif;
-  font-size: clamp(2.45rem, 6.4vw, 4.9rem);
-  font-weight: 800;
-  letter-spacing: -0.05em;
-  line-height: 0.95;
-  max-width: 11ch;
+  color: var(--ink);
+  font-family: var(--font-heading), Georgia, serif;
+  font-size: clamp(2.1rem, 4.4vw, 3.4rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.12;
   text-wrap: balance;
 }
 
@@ -106,7 +102,7 @@
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   background: rgba(255, 255, 255, 0.06);
-  border: 1px solid color-mix(in srgb, var(--navy-200) 66%, #ffffff 34%);
+  border: 1px solid rgba(255, 255, 255, 0.10);
   border-radius: 1.3rem;
   box-shadow: var(--shadow-soft);
   display: grid;
@@ -185,7 +181,7 @@
     radial-gradient(circle at 16% 22%, rgba(29, 58, 120, 0.08), transparent 28%),
     radial-gradient(circle at 88% 18%, rgba(214, 169, 44, 0.12), transparent 26%),
     linear-gradient(152deg, rgba(16, 30, 61, 0.95), rgba(16, 30, 61, 0.9));
-  border: 1px solid color-mix(in srgb, var(--navy-200) 68%, #ffffff 32%);
+  border: 1px solid rgba(255, 255, 255, 0.10);
   border-radius: 1.25rem;
   box-shadow: var(--shadow-soft);
   min-height: 100%;
@@ -337,7 +333,7 @@
     radial-gradient(circle at 84% 18%, rgba(214, 169, 44, 0.18), transparent 30%),
     radial-gradient(circle at 18% 26%, rgba(29, 58, 120, 0.1), transparent 28%),
     linear-gradient(132deg, rgba(16, 30, 61, 0.95), rgba(13, 27, 54, 0.92));
-  border: 1px solid color-mix(in srgb, var(--navy-200) 68%, #ffffff 32%);
+  border: 1px solid rgba(255, 255, 255, 0.10);
   border-radius: 1.45rem;
   box-shadow: var(--shadow-large);
   display: grid;
@@ -422,10 +418,14 @@
   }
 
   .hero h1 {
-    font-size: clamp(2rem, 9vw, 3rem);
-    line-height: 0.98;
-    max-width: 10.5ch;
-  }
+  color: var(--ink);
+  font-family: var(--font-heading), Georgia, serif;
+  font-size: clamp(2.1rem, 4.4vw, 3.4rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
 
   .heroLead {
     font-size: 0.96rem;

@@ -68,20 +68,26 @@ export function InquiryForm({
     setIsSubmitting(true);
 
     try {
-      const response = await fetch("/api/inquiries", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          submissionType,
-          source,
-          values,
-        }),
-      });
+      // Best-effort save to the database. WhatsApp below is the delivery channel,
+      // so a database failure (e.g. DATABASE_URL not configured) must not block it.
+      try {
+        const response = await fetch("/api/inquiries", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            submissionType,
+            source,
+            values,
+          }),
+        });
 
-      if (!response.ok) {
-        throw new Error("We could not save your inquiry right now. Please try again once.");
+        if (!response.ok) {
+          console.error("Inquiry save failed; continuing to WhatsApp so the lead is not lost.");
+        }
+      } catch (saveError) {
+        console.error("Inquiry save failed; continuing to WhatsApp so the lead is not lost.", saveError);
       }
 
       const whatsappUrl = buildWhatsAppInquiryUrl(officeSnapshot.whatsapp, values, source);

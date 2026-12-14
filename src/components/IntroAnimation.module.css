@@ -2,7 +2,7 @@
 .overlay {
     align-items: center;
     background:
-        radial-gradient(circle at 50% 40%, rgba(247, 181, 0, 0.07), transparent 60%),
+        radial-gradient(circle at 50% 40%, rgba(212, 175, 55, 0.07), transparent 60%),
         linear-gradient(180deg, #060f24 0%, #03091a 100%);
     display: flex;
     inset: 0;
@@ -17,7 +17,7 @@
 /* ===== AMBIENT GLOW ===== */
 .ambientGlow {
     background: radial-gradient(circle at center,
-            rgba(247, 181, 0, 0.12) 0%,
+            rgba(212, 175, 55, 0.12) 0%,
             rgba(44, 78, 150, 0.08) 40%,
             transparent 70%);
     border-radius: 50%;
@@ -61,14 +61,14 @@
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    font-family: var(--font-heading), Georgia, serif;
+    font-family: var(--font-logo), Georgia, serif;
     font-size: clamp(1.6rem, 4.2vw, 3.1rem);
     font-weight: 700;
     letter-spacing: 0.1em;
 }
 
 .logoWordRise {
-    color: #f7b500;
+    color: #d4af37;
     font-family: var(--font-body), "Segoe UI", sans-serif;
     font-size: clamp(1.05rem, 2.8vw, 2.05rem);
     font-weight: 800;
@@ -113,5 +113,5 @@
     font-size: clamp(0.82rem, 1.7vw, 1.04rem);
     font-weight: 500;
     letter-spacing: 0.12em;
-    text-shadow: 0 0 30px rgba(247, 181, 0, 0.18);
+    text-shadow: 0 0 30px rgba(212, 175, 55, 0.18);
 }

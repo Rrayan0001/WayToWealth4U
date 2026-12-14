@@ -11,21 +11,34 @@ export function IntroAnimation() {
     const [phase, setPhase] = useState<Phase>("init");
 
     const startAnimation = () => {
+        // Play once per session, and never for reduced-motion users
+        let alreadyPlayed = false;
+        try {
+            alreadyPlayed = sessionStorage.getItem("wealthrise_intro_played") === "true";
+        } catch {
+            alreadyPlayed = false;
+        }
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (alreadyPlayed || reduceMotion) {
+            const skipTimer = setTimeout(() => setPhase("hidden"), 0);
+            return () => clearTimeout(skipTimer);
+        }
+
         // Prevent scrolling during animation
         document.documentElement.style.overflow = "hidden";
         document.body.style.overflow = "hidden";
 
-        const t1 = setTimeout(() => setPhase("reveal"), 300);
-        const t2 = setTimeout(() => setPhase("transition"), 2800);
+        const t1 = setTimeout(() => setPhase("reveal"), 200);
+        const t2 = setTimeout(() => setPhase("transition"), 1300);
         const t3 = setTimeout(() => {
             setPhase("complete");
-        }, 4200);
+        }, 1900);
         const t4 = setTimeout(() => {
             setPhase("hidden");
             sessionStorage.setItem("wealthrise_intro_played", "true");
             document.documentElement.style.overflow = "";
             document.body.style.overflow = "";
-        }, 4800);
+        }, 2200);
 
         return () => {
             clearTimeout(t1);
@@ -55,7 +68,7 @@ export function IntroAnimation() {
                 className={styles.overlay}
                 style={{
                     transitionTimingFunction: cinematicEase,
-                    transitionDuration: isTransitioning ? "1.4s" : "0.6s",
+                    transitionDuration: isTransitioning ? "0.9s" : "0.6s",
                     clipPath: isTransitioning ? "inset(0 0 100% 0)" : "inset(0 0 0 0)",
                 }}
             >
@@ -68,7 +81,7 @@ export function IntroAnimation() {
                 className={styles.logoContainer}
                 style={{
                     transitionTimingFunction: cinematicEase,
-                    transitionDuration: "1.4s",
+                    transitionDuration: "0.9s",
                     ...(isTransitioning
                         ? {
                             top: "22px",

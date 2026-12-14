@@ -70,7 +70,7 @@ const LogoColumn = memo(function LogoColumn({ logos, index, currentTime }: LogoC
     <motion.article
       className={styles.card}
       aria-label={currentLogo.name}
-      initial={reduceMotion ? false : { opacity: 0, y: 28 }}
+      initial={{ opacity: 0, y: 28 }}
       animate={{ opacity: 1, y: 0 }}
       transition={
         reduceMotion
@@ -90,7 +90,7 @@ const LogoColumn = memo(function LogoColumn({ logos, index, currentTime }: LogoC
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.8, ease: "easeInOut" }}
+            transition={{ duration: reduceMotion ? 0 : 0.8, ease: "easeInOut" }}
           >
             <Image
               src={currentLogo.img}

@@ -20,8 +20,10 @@ const links = [
 export function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [hash, setHash] = useState("");
   const [scrolled, setScrolled] = useState(false);
   const navRef = useRef<HTMLElement>(null);
+  const brandRef = useRef<HTMLAnchorElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   const closeMenu = () => setOpen(false);
@@ -29,25 +31,36 @@ export function Navbar() {
   useEffect(() => {
     if (!open) return;
 
-    const handlePointerDown = (event: MouseEvent | TouchEvent) => {
-      const target = event.target as Node;
-      if (navRef.current?.contains(target)) return;
-      if (menuButtonRef.current?.contains(target)) return;
+    const desktop = window.matchMedia("(min-width: 1081px)");
+    const button = menuButtonRef.current;
+    const brand = brandRef.current;
+    const frame = requestAnimationFrame(() => {
+      navRef.current?.querySelector("a")?.focus();
+    });
+
+    const dismiss = () => {
       closeMenu();
+      button?.focus({ preventScroll: true });
+    };
+    const handleKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") dismiss();
+      if (event.key !== "Tab") return;
+      if (event.shiftKey && document.activeElement === brand) {
+        event.preventDefault();
+        button?.focus();
+      } else if (!event.shiftKey && document.activeElement === button) {
+        event.preventDefault();
+        brand?.focus();
+      }
     };
 
-    const handleEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") closeMenu();
-    };
-
-    document.addEventListener("mousedown", handlePointerDown);
-    document.addEventListener("touchstart", handlePointerDown);
-    document.addEventListener("keydown", handleEscape);
+    desktop.addEventListener("change", closeMenu);
+    document.addEventListener("keydown", handleKey);
 
     return () => {
-      document.removeEventListener("mousedown", handlePointerDown);
-      document.removeEventListener("touchstart", handlePointerDown);
-      document.removeEventListener("keydown", handleEscape);
+      cancelAnimationFrame(frame);
+      desktop.removeEventListener("change", closeMenu);
+      document.removeEventListener("keydown", handleKey);
     };
   }, [open]);
 
@@ -71,17 +84,25 @@ export function Navbar() {
 
   const isHome = pathname === "/";
   const isScrolled = scrolled || !isHome;
+  let current = pathname;
+  if (open && pathname === "/about" && hash === "#dsa-agent") current += hash;
+  if (open && pathname.startsWith("/services/")) current = "/services";
 
   return (
-    <header className={`${styles.header} ${isScrolled ? styles.scrolled : ""}`.trim()}>
-      {open ? <button type="button" className={styles.backdrop} onClick={closeMenu} aria-hidden /> : null}
+    <header className={`${styles.header} ${isScrolled ? styles.scrolled : ""} ${open ? styles.expanded : ""}`.trim()}>
+      {open ? <div className={styles.backdrop} onClick={() => {
+        closeMenu();
+        menuButtonRef.current?.focus({ preventScroll: true });
+      }} aria-hidden /> : null}
 
       <div className={`${styles.inner} container`}>
-        <Link href="/#home-hero" className={styles.brandLink} aria-label="WealthRise Capitals home">
+        <Link ref={brandRef} href="/#home-hero" className={styles.brandLink} onClick={closeMenu} aria-label="WealthRise Capitals home">
           <BrandMark compact className={styles.brandMark} />
         </Link>
 
         <nav
+          id="main-navigation"
+          data-lenis-prevent
           ref={navRef}
           className={`${styles.nav} ${open ? styles.navOpen : ""}`.trim()}
           aria-label="Main navigation"
@@ -93,12 +114,13 @@ export function Navbar() {
 
           <div className={styles.navList}>
             {links.map((link) => {
-              const active = pathname === link.href;
+              const active = current === link.href;
 
               return (
                 <Link
                   key={link.href}
                   href={link.href}
+                  aria-current={active ? "page" : undefined}
                   className={`${styles.navLink} ${active ? styles.active : ""}`.trim()}
                   onClick={closeMenu}
                 >
@@ -113,7 +135,11 @@ export function Navbar() {
           ref={menuButtonRef}
           type="button"
           className={`${styles.menuButton} ${open ? styles.menuButtonOpen : ""}`.trim()}
-          onClick={() => setOpen((current) => !current)}
+          onClick={() => {
+            setHash(window.location.hash);
+            setOpen((current) => !current);
+          }}
+          aria-controls="main-navigation"
           aria-expanded={open}
           aria-label={open ? "Close navigation menu" : "Open navigation menu"}
         >

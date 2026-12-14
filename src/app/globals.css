@@ -1,13 +1,15 @@
 :root {
-  --font-heading: var(--font-cinzel), Georgia, serif;
+  --font-heading: var(--font-spectral), Georgia, serif;
+  --font-logo: var(--font-cinzel), Georgia, serif;
   --font-body: var(--font-manrope), "Segoe UI", Tahoma, sans-serif;
 
-  --surface-plain: #0a1226;
-  --surface-alt: #0d1b36;
-  --surface-card: rgba(255, 255, 255, 0.05);
-  --surface-card-strong: rgba(16, 30, 61, 0.88);
+  --surface-plain: #070e20;
+  --surface-alt: #0c1830;
+  --surface-card: rgba(255, 255, 255, 0.04);
+  --surface-card-strong: rgba(13, 24, 48, 0.9);
+  --hairline: rgba(255, 255, 255, 0.10);
 
-  --navy-950: #060f24;
+  --navy-950: #04091a;
   --navy-900: #0a1a3c;
   --navy-800: #0d1f45;
   --navy-700: #142a5c;
@@ -19,9 +21,9 @@
   --gold-900: #5c4306;
   --gold-800: #7a5806;
   --gold-700: #a67a0b;
-  --gold-600: #d69e0a;
-  --gold-500: #f7b500;
-  --gold-300: #ffd34d;
+  --gold-600: #b08d2e;
+  --gold-500: #d4af37;
+  --gold-300: #e7cd85;
 
   --silver-300: #c9d3e0;
   --silver-200: #e9eef5;
@@ -58,7 +60,7 @@ html {
 body {
   background:
     radial-gradient(circle at 8% 10%, rgba(44, 78, 150, 0.22), transparent 28%),
-    radial-gradient(circle at 88% 14%, rgba(247, 181, 0, 0.1), transparent 30%),
+    radial-gradient(circle at 88% 14%, rgba(212, 175, 55, 0.1), transparent 30%),
     radial-gradient(circle at 50% 100%, rgba(20, 42, 92, 0.2), transparent 42%),
     linear-gradient(180deg, #0d1f45 0%, var(--surface-plain) 24%, #060f24 100%);
   color: var(--text-body);
@@ -91,7 +93,35 @@ body::after {
   background-position: center;
   background-size: 32px 32px;
   mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.28), transparent 72%);
-  opacity: 0.18;
+  opacity: 0.08;
+}
+
+::selection {
+  background: var(--gold-500);
+  color: var(--navy-950);
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold-500);
+  outline-offset: 3px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050b1a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #22345c;
+  border: 2px solid #050b1a;
+  border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8c6d1f;
 }
 
 a {
@@ -105,8 +135,8 @@ main {
 
 .container {
   margin: 0 auto;
-  max-width: 1536px;
-  padding-inline: clamp(1.5rem, 5vw, 4rem);
+  max-width: 1400px;
+  padding-inline: clamp(1.25rem, 4.5vw, 3.5rem);
 }
 
 .siteShell {
@@ -132,52 +162,57 @@ main {
 }
 
 .sectionBlock {
-  padding: clamp(1.5rem, 4vw, 2.7rem) 0;
+  padding: clamp(3.25rem, 6.5vw, 5.25rem) 0;
 }
 
 .sectionHeader {
-  margin-bottom: 1rem;
+  margin-bottom: 2rem;
 }
 
 .sectionHeader h2,
 .sectionTitle {
   color: var(--ink);
   font-family: var(--font-heading), Georgia, serif;
-  font-size: clamp(1.5rem, 4vw, 2.4rem);
+  font-size: clamp(1.65rem, 3.4vw, 2.5rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
   line-height: 1.18;
+  text-wrap: balance;
 }
 
 .eyebrow {
   color: var(--gold-500);
-  font-size: 0.8rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
 }
 
 .sectionLead {
   color: var(--text-muted);
-  line-height: 1.72;
-  margin-top: 0.6rem;
+  font-size: 1.02rem;
+  line-height: 1.75;
+  margin-top: 0.85rem;
   max-width: 62ch;
+  text-wrap: pretty;
 }
 
 .button {
   align-items: center;
-  border-radius: 999px;
+  border-radius: 0.65rem;
   border: 1px solid transparent;
   cursor: pointer;
   display: inline-flex;
   font-size: 0.9rem;
   font-weight: 700;
-  gap: 0.35rem;
+  gap: 0.4rem;
   justify-content: center;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.015em;
   line-height: 1;
-  min-height: 44px;
-  padding: 0.78rem 1.12rem;
+  min-height: 46px;
+  padding: 0.85rem 1.45rem;
   transition:
-    transform 220ms ease,
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 220ms ease,
     background-color 220ms ease,
     border-color 220ms ease,
@@ -186,26 +221,26 @@ main {
 
 .button:hover,
 .button:focus-visible {
-  transform: translateY(-2px);
+  transform: translateY(-1px);
 }
 
 .buttonPrimary {
-  background: linear-gradient(135deg, #ffc20e, var(--gold-600));
-  border-color: color-mix(in srgb, var(--gold-300) 45%, var(--gold-600) 55%);
-  box-shadow: 0 18px 30px rgba(214, 158, 10, 0.24);
+  background: var(--gold-500);
+  border-color: rgba(231, 205, 133, 0.55);
+  box-shadow: 0 10px 24px rgba(176, 141, 46, 0.22);
   color: var(--navy-950);
 }
 
 .buttonPrimary:hover,
 .buttonPrimary:focus-visible {
-  box-shadow: 0 22px 38px rgba(214, 158, 10, 0.32);
+  background: var(--gold-300);
+  box-shadow: 0 14px 30px rgba(176, 141, 46, 0.28);
 }
 
 .buttonOutline {
   background: transparent;
-  border-color: var(--gold-500);
+  border-color: rgba(212, 175, 55, 0.55);
   color: var(--gold-300);
-  box-shadow: 0 4px 12px rgba(3, 8, 20, 0.3);
 }
 
 .buttonOutline:hover,
@@ -213,31 +248,36 @@ main {
   background: var(--gold-500);
   border-color: var(--gold-500);
   color: var(--navy-950);
-  box-shadow: 0 12px 24px rgba(214, 158, 10, 0.24);
 }
 
 .buttonGhost {
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  background: rgba(255, 255, 255, 0.07);
-  border-color: color-mix(in srgb, var(--navy-300) 45%, transparent);
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.16);
   color: var(--silver-100);
 }
 
+.buttonGhost:hover,
+.buttonGhost:focus-visible {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
 .panelCard {
-  background: linear-gradient(152deg, rgba(255, 255, 255, 0.07), rgba(13, 31, 69, 0.55));
-  border: 1px solid color-mix(in srgb, var(--navy-300) 38%, transparent);
-  border-radius: 1.15rem;
-  box-shadow: var(--shadow-soft);
+  background: linear-gradient(170deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.015));
+  border: 1px solid var(--hairline);
+  border-radius: 1.1rem;
+  box-shadow: 0 16px 36px rgba(2, 6, 18, 0.35);
   min-height: 100%;
-  padding: 1rem;
+  padding: 1.35rem;
 }
 
 .panelCard h3 {
   color: var(--ink);
   font-family: var(--font-heading), Georgia, serif;
-  font-size: 1.2rem;
-  margin-bottom: 0.35rem;
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.45rem;
 }
 
 .panelCard p {
@@ -260,9 +300,9 @@ main {
 
 .formGrid input,
 .formGrid textarea {
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid color-mix(in srgb, var(--navy-300) 42%, transparent);
-  border-radius: 0.82rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 0.65rem;
   color: var(--text-body);
   font: inherit;
   padding: 0.72rem 0.78rem;
@@ -271,19 +311,40 @@ main {
 
 .formGrid input::placeholder,
 .formGrid textarea::placeholder {
-  color: var(--text-muted);
+  color: #b9c8e2;
 }
 
 .formGrid input:focus-visible,
 .formGrid textarea:focus-visible {
   background: rgba(255, 255, 255, 0.11);
   border-color: var(--gold-500);
-  box-shadow: 0 0 0 3px rgba(247, 181, 0, 0.22);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.22);
   outline: none;
 }
 
 @media (max-width: 720px) {
+  .skipLink,
   .button {
-    min-height: 42px;
+    min-height: 44px;
+  }
+
+  main :is(h1, h2, h3) {
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  main :is(input, textarea, button, a) {
+    scroll-margin-block: 5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
   }
 }

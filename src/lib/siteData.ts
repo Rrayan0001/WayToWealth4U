@@ -25,9 +25,9 @@ export type HeroStatItem = {
 };
 
 export const heroStats: HeroStatItem[] = [
-  { value: "100+", label: "Banking Partners", color: "gold" },
-  { value: "25000+", label: "Loan Processed", color: "white" },
-  { value: "20000+", label: "Clients Guided", color: "white" },
+  { value: "50+", label: "Banking Partners", color: "gold" },
+  { value: "5000+", label: "Loan Processed", color: "white" },
+  { value: "10000+", label: "Clients Guided", color: "white" },
 ];
 
 export const serviceItems: ServiceItem[] = [
@@ -266,15 +266,15 @@ export const testimonialItems: TestimonialItem[] = [
 ];
 
 export const officeSnapshot = {
-  address: "Gayatri Nagar Behind Kavi Kuvempu Metro station, Rajaji Nagar Bangalore",
-  mapUrl: "https://maps.google.com/maps?q=12.9988695,77.5568147",
-  phone: "+91 63613 35025",
-  whatsapp: "+91 63613 35025",
+  address: "173, 6th Cross Road, 2nd Floor, Mudde Madappa Mess Above, Opposite Annapurna Hotel, Gandhinagar, Bangalore - 560009",
+  mapUrl: "https://maps.google.com/maps?q=173+6th+Cross+Road+Gandhinagar+Bangalore+560009",
+  phone: "+91 95387 73666",
+  whatsapp: "+91 95387 73666",
   email: "wealthrisecapitals@gmail.com",
   secondaryEmail: "info@wealthrisecapitals.com",
   hours: [
-    "Monday - Friday: 10:00 AM to 7:00 PM",
-    "Saturday: 10:00 AM to 4:00 PM",
+    "Monday - Friday: 10:00\u00a0AM\u00a0to\u00a07:00\u00a0PM",
+    "Saturday: 10:00\u00a0AM\u00a0to\u00a04:00\u00a0PM",
     "Sunday: By prior appointment",
   ],
 };

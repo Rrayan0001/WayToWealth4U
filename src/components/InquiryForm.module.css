@@ -16,15 +16,20 @@
 
 .field input,
 .field textarea {
-  background: rgba(16, 30, 61, 0.85);
-  border: 1px solid color-mix(in srgb, var(--navy-200) 78%, #ffffff 22%);
-  border-radius: 0.7rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 0.65rem;
   color: var(--text-body);
   font: inherit;
   outline: none;
   padding: 0.68rem 0.82rem;
   transition: border-color 200ms ease, box-shadow 200ms ease, background-color 200ms ease;
   width: 100%;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: #b9c8e2;
 }
 
 .field input:focus,

@@ -30,6 +30,9 @@ export default function AboutPage() {
               <li>Clear loan structuring aligned to affordability and long-term growth</li>
               <li>Integrated guidance across loans, credit, and market education</li>
               <li>Transparent execution support from first discussion to final outcome</li>
+              <li>Loan services from multiple banks and NBFCs under one roof</li>
+              <li>End-to-end support from sanction to disbursement</li>
+              <li>Complete A-to-Z support for legal assistance and valuation</li>
             </ul>
           </div>
         </div>

@@ -46,7 +46,7 @@ const TestimonialsColumn = memo(function TestimonialsColumn({
         }
       >
         {repeatedItems.map((item, index) => (
-          <article key={`${item.name}-${index}`} className={styles.card}>
+          <article key={`${item.name}-${index}`} className={styles.card} aria-hidden={index >= items.length}>
             <p className={styles.quote}>{item.text}</p>
             <div className={styles.person}>
               <Image

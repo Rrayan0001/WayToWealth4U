@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cinzel, Manrope } from "next/font/google";
+import { Cinzel, Manrope, Spectral } from "next/font/google";
 
 import { SiteChrome } from "@/components/SiteChrome";
 
@@ -15,6 +15,13 @@ const manrope = Manrope({
   subsets: ["latin"],
   variable: "--font-manrope",
   display: "swap",
+});
+
+const spectral = Spectral({
+  subsets: ["latin"],
+  variable: "--font-spectral",
+  display: "swap",
+  weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
@@ -57,7 +64,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${cinzel.variable} ${manrope.variable}`}>
+    <html lang="en" className={`${cinzel.variable} ${manrope.variable} ${spectral.variable}`}>
       <body>
         <SiteChrome>{children}</SiteChrome>
       </body>

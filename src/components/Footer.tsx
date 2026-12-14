@@ -32,7 +32,7 @@ export function Footer() {
             <div className={styles.mapContainer}>
               <iframe
                 title="Office Location Map"
-                src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d9331.022369211561!2d77.55348829834837!3d12.999961502296072!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTLCsDU5JzU1LjkiTiA3N8KwMzMnMjQuNSJF!5e1!3m2!1sen!2sin!4v1773853580644!5m2!1sen!2sin"
+                src="https://www.google.com/maps?q=173+6th+Cross+Road+Gandhinagar+Bangalore+560009&output=embed"
                 width="100%"
                 height="100%"
                 loading="lazy"

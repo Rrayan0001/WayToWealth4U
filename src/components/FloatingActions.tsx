@@ -1,13 +1,17 @@
 "use client";
 
+import { officeSnapshot } from "@/lib/siteData";
+
 import styles from "./FloatingActions.module.css";
 
 export function FloatingActions() {
+  const whatsappHref = `https://wa.me/${officeSnapshot.whatsapp.replace(/\D/g, "")}`;
+
   return (
     <>
       <div className={styles.stack} aria-label="Quick actions">
         <a
-          href="https://wa.me/919000000000"
+          href={whatsappHref}
           target="_blank"
           rel="noopener noreferrer"
           className={styles.whatsapp}

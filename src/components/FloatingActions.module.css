@@ -6,6 +6,10 @@
   z-index: 69;
 }
 
+:global(body:has([aria-controls="main-navigation"][aria-expanded="true"])) .stack {
+  display: none;
+}
+
 .stack a {
   align-items: center;
   border: 1px solid transparent;
@@ -32,14 +36,19 @@
 }
 
 .whatsapp {
-  background: radial-gradient(circle at 25% 20%, #ffd34d 0%, #d69e0a 70%);
+  background: var(--gold-500);
+  border-color: rgba(231, 205, 133, 0.5) !important;
   color: var(--navy-950);
 }
 
 @media (max-width: 640px) {
+  :global(body:has(input:focus, textarea:focus, select:focus)) .stack {
+    display: none;
+  }
+
   .stack {
-    bottom: 0.9rem;
-    right: 0.7rem;
+    bottom: calc(0.9rem + env(safe-area-inset-bottom));
+    right: calc(0.9rem + env(safe-area-inset-right));
   }
 
   .stack a {

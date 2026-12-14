@@ -112,7 +112,7 @@ export default function BusinessLoanPage() {
         <h2>Features and Benefits of Our Business Loans</h2>
       </section>
 
-      <div className={styles.visualFeatures} style={{ gridTemplateColumns: 'repeat(3, 1fr)' }}>
+      <div className={styles.visualFeatures}>
         {visualFeatures.map((feat, i) => (
           <ScrollReveal key={i} className={styles.visualCard} delay={i * 100}>
             <div className={styles.iconContainer}>

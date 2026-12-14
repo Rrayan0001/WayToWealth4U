@@ -53,19 +53,18 @@ function Particles({ count = 40 }: { count?: number }) {
         const init = () => {
             particles.length = 0;
             const colors = [
-                "rgba(214,169,44,<o>)",
-                "rgba(56,199,115,<o>)",
-                "rgba(255,213,76,<o>)",
-                "rgba(155,246,181,<o>)",
+                "rgba(212,175,55,<o>)",
+                "rgba(233,238,245,<o>)",
+                "rgba(231,205,133,<o>)",
             ];
             for (let i = 0; i < count; i++) {
-                const o = Math.random() * 0.6 + 0.15;
+                const o = Math.random() * 0.45 + 0.1;
                 particles.push({
                     x: Math.random() * (w / ratio),
                     y: Math.random() * (h / ratio),
-                    r: Math.random() * 2.5 + 0.5,
-                    dx: (Math.random() - 0.5) * 0.35,
-                    dy: (Math.random() - 0.5) * 0.35,
+                    r: Math.random() * 1.8 + 0.4,
+                    dx: (Math.random() - 0.5) * 0.18,
+                    dy: (Math.random() - 0.5) * 0.18,
                     o,
                     color: colors[Math.floor(Math.random() * colors.length)].replace(
                         "<o>",
@@ -117,7 +116,7 @@ function Particles({ count = 40 }: { count?: number }) {
 
 export function HeroSection() {
     const reduceMotion = useReducedMotion();
-    const particleCount = reduceMotion ? 0 : 26;
+    const particleCount = reduceMotion ? 0 : 16;
 
     return (
         <section id="home-hero" className={styles.hero}>
